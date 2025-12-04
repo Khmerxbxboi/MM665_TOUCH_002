@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SnoreWave – Sleep Interaction Futures</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- p5.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+
+  <!-- JS -->
+  <script src="sketch.js" defer></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <img src="sodaro_logo.png" class="logo">
+      <span class="header-title">Sleep Interaction Futures</span>
+    </div>
+
+    <div class="header-buttons">
+      <a class="pdf-btn" href="Touch_Slide_BullimalinnaSot.pdf" target="_blank">PDF</a>
+      <a class="back-btn" href="https://www.jayaproduction.com">← Back</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="hero-title">SnoreWave</h1>
+    <p class="hero-subtitle">Touch-Driven Bio-Audio Interaction</p>
+  </section>
+
+  <!-- BIOMETRICS HUD (HIDDEN AT START) -->
+  <div id="hud-left" class="hidden">
+    ❤️ HR <span id="hr">--</span><br>
+    💨 BR <span id="br">--</span><br>
+    🩸 BP <span id="bp">--</span><br>
+    🧠 SWI <span id="sw">--</span>
+  </div>
+
+  <!-- CANVAS -->
+  <section class="canvas-section">
+    <div id="p5-container"></div>
+  </section>
+
+  <!-- BUTTON FOR POPUP -->
+  <div class="case-btn-wrap">
+    <button id="openCase" class="case-btn">View Interaction Design Case Study</button>
+  </div>
+
+  <!-- MODAL (HIDDEN BY DEFAULT) -->
+  <div id="caseModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+
+      <h2>Interaction Design Case Study – Sleep Interaction Futures</h2>
+
+      <h3>1. Context & Background</h3>
+      <p>SnoreWave transforms snoring audio into a visual, touch-reactive experiment that complements my AirBand CPAP research.</p>
+
+      <h3>2. Desired Behavior</h3>
+      <p>To encourage interaction through touch, motion, and playfulness.</p>
+
+      <h3>3. Identified Pressures</h3>
+      <ul>
+        <li>Promoting: curiosity, sound play, neon glow.</li>
+        <li>Inhibiting: muted audio, gesture uncertainty.</li>
+      </ul>
+
+      <h3>4. Intervention Design</h3>
+      <p>Tap = Play/Pause, Drag = Distort, Press A = Webcam.</p>
+
+      <h3>5. Experiment Design</h3>
+      <p>Measure taps, drags, webcam activity, and interaction time.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2025 MM665 — Touch Interaction • Bullimalinna Sot
+  </footer>
+
+  <!-- MODAL JS -->
+  <script>
+    const modal = document.getElementById("caseModal");
+    const btn = document.getElementById("openCase");
+    const closeBtn = document.querySelector(".close");
+
+    btn.onclick = () => {
+      modal.style.display = "flex";
+    };
+
+    closeBtn.onclick = () => {
+      modal.style.display = "none";
+    };
+
+    window.onclick = (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    };
+  </script>
+
+</body>
+</html>
